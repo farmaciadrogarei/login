@@ -7,12 +7,13 @@ on:
 
 jobs:
   ping:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Ping Farmacia Droga Rei
         env:
           SUPABASE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3aXp6bG9kaXlwaHFudGh2aGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzMTM3MzQsImV4cCI6MjA5Njg4OTczNH0.VImZLxGFrfjulHx9QvZi1TJECUGCo5q3boEa3bHyQLo
         run: |
-          curl -s -o /dev/null \
+          curl -fsS -o /dev/null \
             -H "apikey: $SUPABASE_KEY" \
-            https://kwizzlodiyphqnthvhap.supabase.co/rest/v1/
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            "https://kwizzlodiyphqnthvhap.supabase.co/rest/v1/medicos?select=*&limit=1"
