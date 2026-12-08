@@ -5,15 +5,23 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
+permissions:
+  actions: write
+
 jobs:
   ping:
     runs-on: ubuntu-24.04
     steps:
       - name: Ping Farmacia Droga Rei
         env:
-          SUPABASE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3aXp6bG9kaXlwaHFudGh2aGFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEzMTM3MzQsImV4cCI6MjA5Njg4OTczNH0.VImZLxGFrfjulHx9QvZi1TJECUGCo5q3boEa3bHyQLo
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
           curl -fsS -o /dev/null \
             -H "apikey: $SUPABASE_KEY" \
             -H "Authorization: Bearer $SUPABASE_KEY" \
-            "https://kwizzlodiyphqnthvhap.supabase.co/rest/v1/medicos?select=*&limit=1"
+            "https://kwizzlodiyphqnthvhap.supabase.co/rest/v1/medicos?select=id&limit=1"
+
+      - name: Manter o workflow ativo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable keep-supabase-alive.yml --repo ${{ github.repository }}
